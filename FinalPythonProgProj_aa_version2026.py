@@ -89,6 +89,7 @@ def motif_finder(prot_dict, motif, f2="motifs.txt"):
 # (2) Returns a dictionary with a list hydrophobicity scores
 #     {'seq1': [1.2, 0.5, -2.3] 'seq2':[-0.3, -0.1, 0.5]}
 
+tester = {'prot1': "PQRTSPTG"}
 #The output file should look like this:
 """
             Window
@@ -97,6 +98,18 @@ Seq1        1.2   0.5   -2.3
 Seq2        -0.3 -0.1   0.5       
 """ 
 
-def hydrophobicity_analysis(prot_dict, window=5, f2="hydro.txt"):
-    return
+value_list = []
+def hydrophobicity_analysis(prot_dict, window=5, filename="hydro.txt"):
+    with open(filename, "w") as f2:
+        for seq_id, seq in prot_dict.items():
+            for i in range(len(seq) - window + 1):
+                prot_window = seq[i:i+window]
+                for aa in prot_window :
+                    window_vals = hscale.get(aa)
+                    value_list.append(window_vals)
+                window_average = sum(value_list)/window
+                f2.write(f"seq{i+1}: {window_average:.2f}\n") 
+    return f2
+
+hydrophobicity_analysis(tester)
 
