@@ -1,4 +1,5 @@
 #FINAL PROJECT
+import re 
 
 standard_code = {
      "UUU": "F", "UUC": "F", "UUA": "L", "UUG": "L", "UCU": "S",
@@ -81,8 +82,15 @@ Seq3        MN[A-Z]        1
 """ 
 
 def motif_finder(prot_dict, motif, f2="motifs.txt"):
-    return
-
+    motif_hits = {}
+    with open(f2, "w") as prot:
+        prot.write("SeqName\tMotif\tHits\n")
+        for seq_name, sequence in prot_dict.items():
+            hits = re.findall(motif, sequence)
+            motif_hits[seq_name] = hits
+            prot.write(f"{seq_name}\t{motif}\t{len(hits)}\n")
+    return motif_hits
+    
 #Function 4: Reads in a dictionary protein sequences, scans all overlapping
 # windows and calculates averge hydrophobicity
 # (1) Writes a table of the avg scores (see below)
