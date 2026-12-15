@@ -39,8 +39,18 @@
 #RETURN VALUES: The dictionary with ALL the entries.
 
 #== FUNCTION 1 ==
-def ParseFastaFile():
-    return 
+
+#import sys 
+#import Bio 
+#print(Bio.__version__)
+from Bio import SeqIO
+
+def ParseFastaFile(filename):
+    seqs = {}
+    for record in SeqIO.parse(filename, "fasta"):
+        gi_number = record.id.split("|")[1]
+        seqs[gi_number] = str(record.seq)
+    return seqs
 
 #---------------------------------------------------------------------------------
 #PART 2 - You will need a Genbank file. One with MULTIPLE SEQUENCE RECORDS.
@@ -77,8 +87,11 @@ PROJECT     GenomeProject:10638
 
 
 #== FUNCTION 2 ==
-def ParseGenbankFile():
-    return
+def ParseGenbankFile(filename):
+    genb_entries = {}
+    for record in SeqIO.parse(filename, "genbank"):
+        genb_entries[record.id] = [record.description, str(record.seq)]
+    return genb_entries
 
 #---------------------------------------------------------------------------------
 #PART 3 -   See sectons 3.8 Transcription AND 3.9  Translation
