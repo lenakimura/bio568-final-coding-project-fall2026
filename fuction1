@@ -49,73 +49,51 @@ def dna2prot(f1, f2="translated_fasta.txt"):
        of the translated protein fasta file"""
 
     protd= {}
-    
     fin = open(f1, "r")
     fout = open(f2, "w")
-
     fastit = ""
     dna = ""
-
     for x in fin:
         x = x.strip()
-
         if x[0] == ">":
-
             if dna != "":
                 prot = ""
                 rna = dna.replace("T","U")
-
                 for i in range(0,len(rna),3):
                     codon = rna[i:i+3]
-
                     if codon in standard_code:
                         aa = standard_code[codon]
                     else:
                         aa = "X"
-
                     prot += aa
-
                     if aa == "*":
                         break
-
                 protd[fastit] = prot
                 out=str(">" + fastit + "\n")
                 fout.write(out)
                 out=str(prot + "\n")
                 fout.write(out)
-
             fastit = x[1:]
             dna = ""
-
         else:
             dna += x
-
-   
     prot = ""
     rna = dna.replace("T","U")
-
     for i in range(0,len(rna),3):
         codon = rna[i:i+3]
-
         if codon in standard_code:
             aa = standard_code[codon]
         else:
             aa = "X"
-
         prot += aa
-
         if aa == "*":
             break
-
     protd[fastit]=prot
     fout.write(">" + fastit + "\n")
     fout.write(prot + "\n")
     fin.close()
     fout.close()
-
     return protd
-
-
 print(dna2prot("fasta_aa_version.txt"))          
                     
  
