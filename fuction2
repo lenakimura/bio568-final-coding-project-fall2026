@@ -1,0 +1,45 @@
+#Function 2: Reads in a dictionary of protein sequences (see dna2prot) and
+# (1) Writes a table of amino acids counts for each protein
+#     to a tab-separated text file.
+# (2) Returns a dictionary of the data that looks like this:
+#     {'seq1': [(A,7),(C,3), ... (Y,1)], 'seq2':[(A,2),(C,0), ... (Y,2)]}
+#
+# All the amino acids should be in the dictionary and if there are no examples
+#   of a particular amino acid, the value would be zero
+
+#The output file should look like this (with different values):
+#(Put the AAs alphabetical too.)
+
+"""
+AminoAcid   A       C       D       ...    Total 
+Seq1        7       3       9              100
+Seq2 ...."""
+
+def aa_counts(prot_dict,f2="aatable.txt"):
+    countd = {}
+    aas = ["A","C","D","E","F","G","H","I","K","L",
+           "M","N","P","Q","R","S","T","V","W","Y"]
+    fou = open(f2, "w")
+    out = str("AminoAcid\t")
+    fou.write(out)
+    for aa in aas:
+        out = str(aa) + "\t"
+        fou.write(out)
+    out = str("Total") + "\n"
+    fou.write(out)
+    for y in prot_dict:
+        protein = prot_dict[y]
+        aa_list = []
+        for aa in aas:
+            count = protein.count(aa)
+            aa_list.append((aa,count))
+        countd[y] = aa_list
+        out = str(y) + "\t"
+        fou.write(out)
+        for aa,count in aa_list:
+            out = str(count) + "\t"
+            fou.write(out)
+        out = str(len(protein)) + "\n"
+        fou.write(out)
+    fou.close()
+    return countd
